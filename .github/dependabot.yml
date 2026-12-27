@@ -32,3 +32,6 @@ updates:
         update-types:
           - minor
           - patch
+    # constraint: `vp migrate` updates Vite+; Dependabot raises `vite-plus` and leaves the `vite` resolution behind
+    ignore:
+      - dependency-name: vite-plus
