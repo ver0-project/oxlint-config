@@ -14,9 +14,11 @@
 delegates dependency management to it. Formatter options live in the `fmt` block of `vite.config.ts` — `vp fmt` does
 not read `.oxfmtrc.json`.
 
-After `vp migrate`, revert its Yarn `catalog:` for `vite-plus`, its `vite` resolution, and its removal of the `oxlint`
-dev dependency — Dependabot cannot update Yarn catalogs (dependabot/dependabot-core#14989), and the tests and `.d.ts`
-files import `oxlint`.
+Update Vite+ with the global `vp`: run `vp upgrade`, then `vp migrate`. Keep the `vite` resolution that it writes and
+undo its other package-manager settings. Replace each `catalog:` with a plain version, because Dependabot cannot update
+Yarn catalogs. Then remove the catalog and the added `npmPreapprovedPackages` entries from `.yarnrc.yml`, and any
+`vitest` resolution or dependency. Run `vp install` last: it updates the lockfile. Keep the `oxlint` dev dependency,
+which the tests and `.d.ts` files import.
 
 No build step. The package ships plain JS.
 
