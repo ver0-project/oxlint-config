@@ -57,5 +57,5 @@ matching file is read. Three invariants must hold before any file is read, becau
 ## Release
 
 Automated via semantic-release: `release.yml` runs after the `CI` workflow succeeds on `master` (react-hookz
-practices). npm publishing uses trusted publishing (OIDC) — no `NPM_TOKEN`; GitHub operations use the `GH_TOKEN` PAT
-secret. Commit messages follow conventional commits (`fix:`, `feat:`, etc.).
+practices). npm publishing uses trusted publishing (OIDC) — no `NPM_TOKEN`; GitHub operations use the job
+token. Commit messages follow conventional commits (`fix:`, `feat:`, etc.).
