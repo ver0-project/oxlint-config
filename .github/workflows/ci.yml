@@ -9,6 +9,11 @@ on:
       - master
   workflow_dispatch:
 
+concurrency:
+  # constraint: GitHub also cancels a pending run when a newer run joins its group, so only pull request runs share one
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -40,13 +45,26 @@ jobs:
       - name: 'Test'
         run: vp test
 
+  # constraint: the branch ruleset requires the status check ci-ok, and a check job missing from `needs` blocks no merge
+  ci-ok:
+    if: always()
+    needs: ['check']
+    runs-on: ubuntu-latest
+    steps:
+      - name: 'Check that each job passed'
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: |
+          echo "$RESULTS"
+          jq --exit-status 'all(. == "success")' <<< "$RESULTS"
+
   dependabot-merge:
     name: 'Dependabot automerge'
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write
       contents: write
-    needs: ['check']
+    needs: ['ci-ok']
     if: github.actor == 'dependabot[bot]' && github.event_name == 'pull_request'
     steps:
       - uses: fastify/github-action-merge-dependabot@73ec4cbb5e56df5591eae286972d5b2201ffe90f # v3.15.0
