@@ -14,9 +14,8 @@
 
 ## ✨ What's Included
 
-A collection of modular [Oxlint](https://oxc.rs/docs/guide/usage/linter) configs — the
-[`@ver0/eslint-config`](https://github.com/ver0-project/eslint-config) counterpart for the VoidZero stack (Vite+,
-Oxc). Import only what you need and compose via `extends`.
+A collection of modular [Oxlint](https://oxc.rs/docs/guide/usage/linter) configs for the
+VoidZero stack (Vite+, Oxc). Import only what you need and compose via `extends`.
 
 - **JavaScript** — base rules plus `unicorn`, `import`, `promise` and `oxc` plugins
 - **TypeScript** — TypeScript rules with type-aware linting
@@ -164,13 +163,13 @@ export default defineConfig({
 });
 ```
 
-## 🔬 Relationship to @ver0/eslint-config
+## 🔬 What's Not Covered
 
-This package covers what oxlint lints natively. The rest stays with
-[`@ver0/eslint-config`](https://github.com/ver0-project/eslint-config):
+This package covers what oxlint lints natively, so it leaves out some of what its deprecated predecessor,
+`@ver0/eslint-config`, covered:
 
-- **Svelte** — oxlint only lints `<script>` blocks of `.svelte` files; template and runes rules need
-  `eslint-plugin-svelte`
+- **Svelte** — oxlint only lints `<script>` blocks of `.svelte` files; template and runes rules are not
+  covered
 - **JSON / Markdown** — not oxlint's domain
 - **Formatting** — [oxfmt](https://oxc.rs/docs/guide/usage/formatter) replaces Prettier entirely; stylistic lint rules
   are deliberately absent from these configs
