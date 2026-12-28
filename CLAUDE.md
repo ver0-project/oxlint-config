@@ -24,9 +24,9 @@ No build step. The package ships plain JS.
 
 ## Project Overview
 
-`@ver0/oxlint-config` is the oxlint counterpart of `@ver0/eslint-config` — shared oxlint configs for the VoidZero
-stack. Each config module is imported individually by consumers into `oxlint.config.ts` (or the `lint` block of
-`vite.config.ts`); `.oxlintrc.json` cannot extend npm packages.
+`@ver0/oxlint-config` provides shared oxlint configs for the VoidZero stack. Each config module is imported
+individually by consumers into `oxlint.config.ts` (or the `lint` block of `vite.config.ts`); `.oxlintrc.json` cannot
+extend npm packages.
 
 **Exports map:** `"./*": "./configs/*"`.
 

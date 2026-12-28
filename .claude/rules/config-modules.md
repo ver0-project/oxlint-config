@@ -26,8 +26,8 @@ the `lint` block of `vite.config.ts`; `.oxlintrc.json` cannot extend npm package
   as explicit entries.
 - An explicit rule entry is one of: an opinion `off`, a rule with non-default options, or a style/restriction pick.
 - Use only rules with a native oxlint implementation. No `jsPlugins`; a rule without a native equivalent is dropped.
-- Rule opinions follow `@ver0/eslint-config`. Formatting rules are absent because oxfmt owns formatting. Svelte
-  template rules, JSON and Markdown linting stay in `@ver0/eslint-config`.
+- Formatting rules are absent because oxfmt owns formatting. Svelte template and runes rules, JSON and Markdown
+  linting are out of scope.
 - `typescript.js` sets `options.typeAware`; consumers need `oxlint-tsgolint` or must disable it.
 
 ## Merging
