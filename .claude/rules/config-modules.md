@@ -28,7 +28,7 @@ the `lint` block of `vite.config.ts`; `.oxlintrc.json` cannot extend npm package
 - Use only rules with a native oxlint implementation. No `jsPlugins`; a rule without a native equivalent is dropped.
 - Formatting rules are absent because oxfmt owns formatting. Svelte template and runes rules, JSON and Markdown
   linting are out of scope.
-- `typescript.js` sets `options.typeAware`; consumers need `oxlint-tsgolint` or must disable it.
+- `typescript.js` sets `options.typeAware`; standalone consumers need a type-aware backend or must disable it.
 
 ## Merging
 
