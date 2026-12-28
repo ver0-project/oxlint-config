@@ -114,11 +114,12 @@ dependencies.
 
 ### Type-aware linting
 
-`typescript.js` turns on `typeAware` and includes rules that need type information. They require
+`typescript.js` turns on `typeAware` and includes rules that need type information. Under Vite+
+nothing more is needed — `vp lint` ships a type-aware backend. Standalone usage needs one installed, such as
 [`oxlint-tsgolint`](https://github.com/oxc-project/tsgolint):
 
 ```bash
-vp add -D oxlint-tsgolint
+npm install -D oxlint-tsgolint
 ```
 
 Not ready for type-aware linting? Disable it in the consuming config:

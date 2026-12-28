@@ -64,7 +64,7 @@ describe('javascript', () => {
 });
 
 describe('typescript', () => {
-	// Type-aware linting requires oxlint-tsgolint and a tsconfig project,
+	// Type-aware linting requires a type-aware backend,
 	// which is out of scope for feasibility tests.
 	const config = {...typescript, options: {...typescript.options, typeAware: false}};
 
